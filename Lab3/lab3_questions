@@ -1,0 +1,6 @@
+Task 1
+1. Facts are represented as strings in a conditions set or the input symptom set 
+2. Rules are represented as a list of dictionaries with key value pairs that states the diagnose and the conditions. 
+3. issubset() checks if all of the conditions of a rule is fulfilled by the given facts. 
+4. When the listed facts fulfill the conditions for a diagnose. 
+5. The system prints "No diagnosis could be made from the supplied facts."
