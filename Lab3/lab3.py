@@ -34,7 +34,17 @@ RULES = [
         },
         "diagnosis": "low_fuel",
         "explanation": "The fuel level may be too low."
+    },
+    {
+        "name": "Overheated engine",
+             "conditions": {
+                 "engine_temperature_high",
+                 "coolant_level_low",
+             },
+             "diagnosis": "overheated_engine",
+             "explanation": "The engine can be overheated due to problems with the cooling system"   
     }
+
 ]
 
 
@@ -65,7 +75,7 @@ def main():
     # Initial test case
     facts = {
         "engine_does_not_crank",
-        #"headlights_dim"
+        "headlights_dim"
     }
 
     print("Supplied facts:")
