@@ -21,4 +21,10 @@ lab3_test4B: engine_does_not_crank, headlights_dim, engine_does_not_start
 lab3_test4A: Starter motor problem and overheated engine
 lab3_test4B: Flat battery
 4. If the fact match a rule the rule will fire, it does not matter if the facts fulfill more than one rule, in that case multiple diagnoses will be given. 
-5. 
+5. One limitation is how the system handle multiple diagnosis. There is no consideration to how the different diagnosis cooperate, if they are possible at the same time or which one is most likely. 
+
+Task 5
+2. The new rule diagnose the car with overheated engine based on the symptoms high engine temperature and low coolant level. 
+3. Given in Task 4.2
+4. Given in task 4.4
+5. Given in task 4.5
