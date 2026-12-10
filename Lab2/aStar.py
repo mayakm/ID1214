@@ -53,7 +53,7 @@ def findNextState(floor, block, state):
             
 # successor function (vilka är neighbour states)
 def successor(state):
-    potential_states = []
+    potentialStates = []
     neighbours = {"Floor1" : ["Floor2"],
                   "Floor2" : ["Floor1", "Floor3"],
                   "Floor3" : ["Floor2"]}
@@ -66,14 +66,60 @@ def successor(state):
         for neighbour in neighbours[floor]:
             nextState = findNextState(neighbour, block, state)
             if nextState is not None:
-                potential_states.append((block, neighbour, nextState)) #om vi vill spara vilket block och var den flyttas
+                direction = int(neighbour[-1])-int(floor[-1])
+                potentialStates.append((block, direction, nextState)) #om vi vill spara vilket block och var den flyttas
         
-    return potential_states
+    return potentialStates
 
 #A* functions 
+def aStar(start, goal):
+    openList = [start]
+    closedList = []
+    # initial g :))
+    
+    
+    currentState = start 
+
+    while(currentState != goal):
+        currentState = min(openList, key=lambda x: g + heuristic(x))
+        openList.remove(currentState)
+        possibleNextState = successor(currentState) #ordna baserat på heuristics
+        for state in possibleNextState:
+            if possibleNextState[3] in closedList:
+                possibleNextState.remove(state)
+        
+        openList.append(possibleNextStates)
+        if isGoalState(currentState):
+            return 
+        
+        else:
+            closedList.append(currentState)
+        #första i open list
+        #successors (ta bort de i closed list) sen räkna heuristics 
+        #lägg till alla i open
+        #om goal return, annats lägg till i closed list? 
+
+    # potential States = successor
+    # kolla om potential state in closed list
+    # räkna heuristic för potentialState
 
 
+    #precstates.append(currentstate)
+    #currentState = nextstate
+
+
+def heuristic(state):
+    distance = 0
+    for block in ["a", "b", "c"]:
+        floor = findFloor(block, state)
+        distance += (3 - int(floor[-1]))
+    return distance
 
 #check if goalstate function 
 def isGoalState(state):
     return state == goalState
+
+def main():
+ plan = aStar(initialState, goalState)
+
+main()
