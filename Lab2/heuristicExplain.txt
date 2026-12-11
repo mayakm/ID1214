@@ -1,0 +1,8 @@
+The heuristic function h(n) chosen is the sum of the distances from each block's floor position to the goal floor position (Floor3). 
+A block on Floor1 has a distance of 2, on Floor2 distance is 1 and on Floor3 distance is 0. 
+So h ranges from 6 (all blocks on Floor1, which is the initial state) to 0 (all blocks on Floor3, the goal). 
+
+Each move moves exactly one step to an adjacent floor position with a cost of 1 in distance, so one move can reduce h by at most 1. 
+Since the goal is h=0, the number of moves remaining at each step needs to be at least h to reach the goal. 
+The real number of moves can be larger, since blocks sometimes have to move back and forth because of the stacking rules given, but it can never be smaller. 
+Therefore, h never overestimates the remaining cost, and is admissible.
